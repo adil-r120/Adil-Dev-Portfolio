@@ -213,15 +213,15 @@ export const projects: Project[] = [
   ];
 
 export const certifications: Certification[] = [
-    /* {
+    {
       title: "SAP Certified - SAP Generative AI Developer",
       issuer: "SAP",
       issuerIcon: <Brain className="w-5 h-5 text-blue-500" />,
       issued: "2026",
       skills: ["SAP", "Generative AI", "LLM API Integration"],
-      link: "",
+      link: "/certificates/SAP.pdf",
       category: "AI/ML",
-    }, */
+    },
     {
       title: "Google Cloud Arcade Facilitator",
       issuer: "Google Cloud",

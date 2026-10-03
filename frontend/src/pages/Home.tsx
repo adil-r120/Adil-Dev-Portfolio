@@ -193,7 +193,7 @@ const Home = () => {
                 glareOpacity={0.15}
               >
                 <img
-                  src="/p2.webp"
+                  src="/profile1.png"
                   alt="Profile Photo of MD Adil Raza"
                   className="w-full h-full object-cover object-center"
                 />
