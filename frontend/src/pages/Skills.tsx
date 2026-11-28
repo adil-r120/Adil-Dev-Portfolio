@@ -39,7 +39,7 @@ const skillCategories: SkillCategory[] = [
   {
     id: "languages",
     title: "Languages",
-    subtitle: "Languages I write code in",
+    subtitle: "Core programming & query languages",
     icon: Code2,
     accent: "text-orange-500 bg-orange-500/10 border-orange-500/20",
     skills: ["Java", "Python", "JavaScript", "TypeScript", "SQL", "C++"],
@@ -47,7 +47,7 @@ const skillCategories: SkillCategory[] = [
   {
     id: "frameworks",
     title: "Frameworks & Backend",
-    subtitle: "Tools for web apps & APIs",
+    subtitle: "Full-stack & microservice architectures",
     icon: Server,
     accent: "text-blue-500 bg-blue-500/10 border-blue-500/20",
     skills: [
@@ -63,7 +63,7 @@ const skillCategories: SkillCategory[] = [
   {
     id: "ai-ml",
     title: "AI / ML & Computer Vision",
-    subtitle: "Machine learning & vision tools",
+    subtitle: "Applied intelligence & inference pipelines",
     icon: Brain,
     accent: "text-cyan-400 bg-cyan-500/10 border-cyan-500/20",
     skills: ["YOLOv8", "OpenCV", "OpenVINO", "NLP", "LLMs", "RAG", "Scikit-Learn"],
@@ -71,7 +71,7 @@ const skillCategories: SkillCategory[] = [
   {
     id: "databases",
     title: "Databases",
-    subtitle: "Databases I work with",
+    subtitle: "Relational, NoSQL & embedded storage",
     icon: Database,
     accent: "text-emerald-400 bg-emerald-500/10 border-emerald-500/20",
     skills: ["MySQL", "MongoDB", "Firebase", "SQLite", "H2"],
@@ -79,7 +79,7 @@ const skillCategories: SkillCategory[] = [
   {
     id: "cloud-tools",
     title: "Cloud & DevOps Tools",
-    subtitle: "Deployment, messaging & version control",
+    subtitle: "Messaging, containers & deployment",
     icon: Cloud,
     accent: "text-purple-400 bg-purple-500/10 border-purple-500/20",
     skills: ["AWS", "Docker", "Apache Kafka", "Git", "GitHub", "Vercel"],
@@ -87,7 +87,7 @@ const skillCategories: SkillCategory[] = [
   {
     id: "core-cs",
     title: "Core CS Fundamentals",
-    subtitle: "Core computer science subjects",
+    subtitle: "Foundational engineering principles",
     icon: Cpu,
     accent: "text-amber-400 bg-amber-500/10 border-amber-500/20",
     skills: ["DSA", "OOP", "DBMS", "Computer Networks", "Operating Systems"],
@@ -163,7 +163,7 @@ const Skills = () => {
             Technical Skills &amp; <span className="text-orange-500">Expertise</span>
           </h1>
           <p className="text-base md:text-lg text-muted-foreground leading-relaxed">
-            The languages, frameworks, and tools I use every day to build software.
+            Languages, frameworks, AI/ML pipelines, and cloud-native tools I use to engineer reliable software.
           </p>
         </motion.header>
 

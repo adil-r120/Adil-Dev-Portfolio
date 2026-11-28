@@ -14,7 +14,8 @@ const skills = [
 const roles = [
   "Full Stack Developer",
   "Software Engineer",
-  "Backend & AI Builder",
+  "Backend & Kafka Architect",
+  "AI / ML Builder",
 ];
 
 const Home = () => {

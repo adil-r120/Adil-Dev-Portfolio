@@ -77,7 +77,7 @@ const Certifications = () => {
             Certifications &amp; <span className="text-orange-500">Hackathons</span>
           </h1>
           <p className="text-base md:text-lg text-muted-foreground leading-relaxed">
-            Courses and certifications I&apos;ve completed across cloud, AI, and software engineering.
+            Verified credentials from SAP, AWS, IBM, JP Morgan, Google Cloud, and IITs.
           </p>
         </motion.header>
 
@@ -233,7 +233,7 @@ const Certifications = () => {
             </div>
             <h2 className="text-2xl md:text-3xl font-bold mb-2">Hackathons &amp; Events</h2>
             <p className="text-sm md:text-base text-muted-foreground max-w-xl mx-auto">
-              Hackathons and coding competitions I&apos;ve participated in.
+              Hands-on building, rapid prototyping, and competitive team collaboration.
             </p>
           </div>
 

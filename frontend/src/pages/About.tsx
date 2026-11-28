@@ -15,30 +15,30 @@ import { motion, useReducedMotion } from "framer-motion";
 const pillars = [
   {
     icon: Server,
-    title: "Backend & Distributed Systems",
+    title: "Backend & Event-Driven Systems",
     description:
-      "Building reliable APIs and event-driven services with Java, Spring Boot, Apache Kafka, and FastAPI.",
+      "Architecting resilient services with Java, Spring Boot, Apache Kafka, FastAPI, and REST APIs with transactional reliability.",
     accent: "text-orange-500 bg-orange-500/10 border-orange-500/20",
   },
   {
     icon: Code2,
-    title: "Full Stack Web Apps",
+    title: "Full Stack Web Engineering",
     description:
-      "Creating clean, responsive interfaces and dashboards using React.js, TypeScript, Node.js, and Tailwind CSS.",
+      "Building responsive, type-safe interfaces and dashboards using React.js, TypeScript, Node.js, and Tailwind CSS.",
     accent: "text-blue-500 bg-blue-500/10 border-blue-500/20",
   },
   {
     icon: Brain,
-    title: "AI & Computer Vision",
+    title: "AI, Computer Vision & RAG",
     description:
-      "Training and optimizing real-world models and assistants with YOLOv8, OpenVINO, RAG, and Scikit-learn.",
+      "Developing real-time detection and intelligent assistants using YOLOv8, Intel OpenVINO, LLMs, RAG, and Scikit-learn.",
     accent: "text-cyan-400 bg-cyan-500/10 border-cyan-500/20",
   },
   {
     icon: Cloud,
-    title: "Cloud & Databases",
+    title: "Cloud, Databases & Core CS",
     description:
-      "Shipping containerized apps with AWS and Docker, backed by MySQL, MongoDB, SQLite, and solid CS fundamentals.",
+      "Deploying containerized apps with AWS and Docker alongside MySQL, MongoDB, SQLite, and strong DSA & DBMS foundations.",
     accent: "text-emerald-400 bg-emerald-500/10 border-emerald-500/20",
   },
 ];
@@ -103,14 +103,14 @@ const About = () => {
             <span>About Me</span>
           </div>
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight mb-5 text-foreground leading-tight">
-            I build scalable backends &amp;{" "}
-            <span className="text-orange-500">AI-powered web apps</span>
+            Engineering scalable systems &amp;{" "}
+            <span className="text-orange-500">AI-powered products</span>
           </h1>
           <p className="text-base md:text-lg text-muted-foreground leading-relaxed">
-            I&apos;m <span className="text-foreground font-semibold">MD Adil Raza</span>, a final-year Computer Science
-            Engineering student at New Horizon College of Engineering in Bangalore. I enjoy working on backend systems,
-            full-stack web apps, and practical AI projects — from event-driven financial tools to real-time road
-            hazard monitoring and phishing detection.
+            I'm <span className="text-foreground font-semibold">MD Adil Raza</span>, a final-year Computer Science
+            Engineering student at New Horizon College of Engineering, Bangalore. I specialize in backend engineering,
+            full-stack web development, and applied AI — having built event-driven financial systems, real-time
+            infrastructure monitoring platforms, and phishing detection solutions.
           </p>
         </motion.header>
 

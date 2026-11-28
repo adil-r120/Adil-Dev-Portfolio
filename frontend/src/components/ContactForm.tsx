@@ -24,7 +24,7 @@ const ContactForm = () => {
       <div className="mb-6">
         <h2 className="text-xl md:text-2xl font-bold text-foreground">Send me a message</h2>
         <p className="text-sm text-muted-foreground mt-1">
-          Got a role, project idea, or question? Drop me a message below.
+          Have a role, project, or question in mind? Drop a note below.
         </p>
       </div>
 

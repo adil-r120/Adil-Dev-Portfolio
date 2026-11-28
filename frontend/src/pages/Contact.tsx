@@ -92,7 +92,7 @@ const Contact = () => {
             Let&apos;s work <span className="text-orange-500">together</span>
           </h1>
           <p className="text-base md:text-lg text-muted-foreground leading-relaxed">
-            Looking for Software Engineer, Full Stack, or Backend roles — feel free to reach out if you&apos;d like to work together or just say hi.
+            Open to Software Engineer, Full Stack, and Backend opportunities — or collaborating on interesting builds.
           </p>
         </motion.header>
 
@@ -151,9 +151,9 @@ const Contact = () => {
               </div>
 
               <p className="text-sm text-muted-foreground leading-relaxed">
-                I&apos;m a final-year Computer Science Engineering student who enjoys building backend systems,
-                full-stack web apps, and AI-powered tools with Java, Spring Boot, Apache Kafka, Python, FastAPI,
-                and React.js.
+                Final-year Computer Science Engineering student experienced in building event-driven financial systems,
+                AI-powered monitoring platforms, and full-stack web apps with Java, Spring Boot, Apache Kafka, Python,
+                FastAPI, React.js, and TypeScript.
               </p>
 
               <div className="flex items-center gap-1.5 text-xs text-muted-foreground pt-1">

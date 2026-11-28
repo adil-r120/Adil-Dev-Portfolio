@@ -81,7 +81,7 @@ const Projects = () => {
             Projects &amp; <span className="text-orange-500">Research</span>
           </h1>
           <p className="text-base md:text-lg text-muted-foreground leading-relaxed">
-            Things I&apos;ve built — from backend systems and web apps to AI tools and research.
+            Production web platforms, event-driven backend systems, and applied AI solutions.
           </p>
         </motion.header>
 

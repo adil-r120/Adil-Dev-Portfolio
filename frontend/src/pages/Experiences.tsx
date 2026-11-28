@@ -149,7 +149,7 @@ const Experiences = () => {
               My <span className="text-orange-500">Experiences</span>
             </h1>
             <p className="text-base md:text-lg text-muted-foreground max-w-2xl mx-auto mb-7 leading-relaxed">
-              Where I&apos;ve worked, built for clients, and volunteered.
+              Internships, freelance client engineering, and technical leadership roles.
             </p>
             <a
               href="/certificates/MD_ADIL_RAZA_Resume.pdf"
