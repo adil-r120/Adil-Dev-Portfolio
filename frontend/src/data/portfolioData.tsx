@@ -66,6 +66,17 @@ export const projects: Project[] = [
       link: "https://github.com/adil-r120/AI-Smart-Infra",
     },
     {
+      title: "MidasCore – Real-Time Financial Transaction Processing System",
+      description:
+        "High-throughput, event-driven financial transaction processing engine built with Java 17, Spring Boot, and Apache Kafka. Features @Transactional atomic ledger settlement, @Version optimistic locking, resilient microservice integration with timeout fallbacks, and 5 core financial workflows.",
+      image: "/project-images/midascore.webp",
+      date: "Aug 2025 – Oct 2025",
+      category: "Full Stack",
+      tags: ["Java", "Spring Boot", "Apache Kafka", "Spring Data JPA", "H2", "Docker", "REST API"],
+      link: "https://github.com/adil-r120/MidasCore",
+      github: "https://github.com/adil-r120/MidasCore",
+    },
+    {
       title: "AS Global Institute of Safety & Management, Website",
       description:
         "Built a production ready EdTech institutional website by architecting a React 19, Node.js monorepo with full TypeScript coverage. Implemented a centralized motion design system using Framer Motion.",
@@ -78,12 +89,13 @@ export const projects: Project[] = [
     {
       title: "CyberShield X",
       description:
-        "A sophisticated phishing detection and security monitoring platform. It leverages a hybrid approach combining Machine Learning (Random Forest), rule-based heuristics, and real-time behavioral analysis to provide explainable risk scoring for suspicious URLs.",
+        "AI-powered cybersecurity platform to detect phishing URLs and malicious SMS messages with 96%+ accuracy. Built with FastAPI, React, Random Forest classifier, and an interactive dashboard for real-time risk assessment and threat intelligence.",
       image: "/project-images/cybershield.webp",
-      date: "2026",
+      date: "Feb 2026 – Apr 2026",
       category: "Cyber Security",
-      tags: ["Security", "React", "Node.js", "Python", "ML", "MySQL"],
+      tags: ["Security", "React", "FastAPI", "Python", "Scikit-Learn", "SQLite"],
       link: "https://github.com/adil-r120/CyberShield-X",
+      github: "https://github.com/adil-r120/CyberShield-X",
     },
     {
       title: "GYANIBABA (AI Chatbot)",

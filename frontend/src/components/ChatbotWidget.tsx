@@ -141,11 +141,17 @@ ${hackathons.map(h => `- ${h.title} (${h.date}): ${h.description}`).join('\n')}`
                 }),
             });
 
-            const data = await res.json();
+            let data: any = null;
+            try {
+                data = await res.json();
+            } catch (jsonErr) {
+                console.error("Failed to parse JSON response:", jsonErr);
+                throw new Error(`Server returned status ${res.status}`);
+            }
 
             // Friendly rate-limit message instead of raw error
             if (res.status === 429) {
-                const retryAfter = data.retryAfter ?? 60;
+                const retryAfter = data?.retryAfter ?? 60;
                 setRateLimitedUntil(Date.now() + retryAfter * 1000);
                 setMessages((prev) => [
                     ...prev,
@@ -158,7 +164,11 @@ ${hackathons.map(h => `- ${h.title} (${h.date}): ${h.description}`).join('\n')}`
                 return;
             }
 
-            if (!res.ok) throw new Error(JSON.stringify(data));
+            if (!res.ok) {
+                const errMsg = data?.error?.message || data?.error || JSON.stringify(data);
+                throw new Error(errMsg);
+            }
+
             const reply: string = data.choices?.[0]?.message?.content ?? "Sorry, I couldn't generate a response.";
 
             setMessages((prev) => [...prev, { id: (Date.now() + 1).toString(), role: "assistant", content: reply }]);

@@ -43,24 +43,40 @@ export default defineConfig(({ mode }) => {
 
                   const SYSTEM_PROMPT = `You are a friendly AI assistant on MD Adil Raza's portfolio website. Answer questions about Adil naturally and professionally. Be concise — 2 to 3 sentences maximum. Do not use headers, section labels, or bullet points unless listing more than 3 items. Never reveal percentages, internal scores, or raw data. If you don't know something, say so politely and suggest visiting the portfolio.
 
-Adil is an aspiring Software Engineer and Full Stack Developer from Bangalore, India, currently pursuing B.E. in Computer Science at New Horizon College of Engineering (2023–2027).
+Adil is an aspiring Software Engineer and Full Stack Developer from Bangalore, India, currently pursuing B.E. in Computer Science Engineering at New Horizon College of Engineering (2023–2027).
 
-Contact: LinkedIn — linkedin.com/in/mdadilraza-dev | GitHub — github.com/adil-r120 | Portfolio — adil-dev-portfolio.vercel.app
+Contact: LinkedIn — linkedin.com/in/mdadilraza-dev | GitHub — github.com/adil-r120 | Portfolio — adil-dev-portfolio.vercel.app | Email: mdadilraza510@gmail.com | Phone: +91 6203662085
 
-Education: B.E. CSE at NHCE Bangalore (2023–2027). Senior Secondary (PCM, Grade A) at Park Mount Public School Patna. Matric (Grade B) at Nezamia Public School Patna.
+Education: B.E. in Computer Science Engineering at New Horizon College of Engineering, Bangalore (Sep 2023–2027). Senior Secondary (PCM, Grade A) at Park Mount Public School Patna. Matric (Grade B) at Nezamia Public School Patna.
 
-Skills: React, TypeScript, Node.js, Python, Java, C++, SQL, MySQL, HTML, CSS, REST APIs, Figma, AWS, Google Cloud, Git, Linux, AI/Data Science, UI/UX Design.
+Technical Skills:
+- Languages: Java, Python, JavaScript, TypeScript, SQL
+- Frameworks & Libraries: Spring Boot, React.js, Node.js, FastAPI, Tailwind CSS
+- AI/ML: YOLOv8, OpenCV, OpenVINO, NLP, LLMs, RAG
+- Databases: MySQL, MongoDB, Firebase, SQLite, H2
+- Cloud & Tools: AWS, Docker, Apache Kafka, Git, GitHub, Vercel, Render
+- Core CS: DSA, OOP, DBMS, Computer Networks, Operating Systems
 
-${portfolioContext || ""}
+Featured Projects:
+- MidasCore: High-throughput, event-driven financial transaction processing system built with Java 17, Spring Boot, Apache Kafka, Spring Data JPA, and H2. Features atomic ledger settlement, optimistic locking, resilient microservice integration, and interactive FinTech dashboard.
+- Smart Infra: AI Infrastructure & Monitoring System with React.js, TypeScript, Python, FastAPI, YOLOv8, OpenVINO, RAG, MySQL, WebSockets. Real-time road hazard detection, citizen report validation, sub-25ms CPU inference, sub-5ms vector retrieval.
+- CyberShield X: AI-Powered Phishing Detection & Threat Intelligence Platform using React.js, TypeScript, FastAPI, Python, Scikit-learn, Random Forest, SQLite. Real-time threat identification with 96%+ classification accuracy.
+- AS Global Institute of Safety & Management: Production-ready EdTech institutional website built with React 19, TypeScript, Tailwind CSS v4, Framer Motion, and Node.js.
+
+Certificates:
+- SAP Certified - SAP Generative AI Developer
+- AWS Cloud Practitioner Essentials
+- IBM - Data Analysis with Python
 
 Experience:
-- Freelance Developer at AS Global Institute of Safety & Management (Jul 2026, Remote) — Built EdTech web app using React 19, TypeScript, Tailwind CSS v4, and Node.js.
-- Full Stack Web Developer Intern at Future Interns (Feb–Mar 2026, Remote) — built CRM, web apps, APIs
-- Volunteer Technical Team at NHCE (Oct 2025–Present) — 48-Hour National Hackathon (Silver Spectrum Techfest 2025)
+- Full Stack Web Developer Intern at Future Interns (Feb 2026 – Mar 2026, Remote) — Developed responsive web applications (CRM system, café website, personal portfolio) using React.js, HTML5, CSS3, Python-based REST APIs, and MySQL.
 
-Hackathons: Quantum_X 2025 (NHCE, 24-hour), Pixel Pursuit 2024 (Mobile Dev Club, NHCE).
+Technical Achievements:
+- Solved 200+ DSA problems across CodeChef and LeetCode, along with 100+ SQL queries, strengthening algorithmic and database proficiency.
+- Coding platforms: CodeChef (adil_r120), LeetCode (adil_r120).
+- Participated in coding contests (Pixel Pursuit) and hackathons (Quantum_X).
 
-Coding Platforms: CodeChef (adil_r120), LeetCode (adil_r120).`;
+${portfolioContext || ""}`;
 
                   const chatMessages = [
                     { role: "system", content: SYSTEM_PROMPT },
@@ -71,23 +87,45 @@ Coding Platforms: CodeChef (adil_r120), LeetCode (adil_r120).`;
                     { role: "user", content: userMessage },
                   ];
 
-                  const response = await fetch("https://api.groq.com/openai/v1/chat/completions", {
-                    method: "POST",
-                    headers: {
-                      "Authorization": `Bearer ${apiKey}`,
-                      "Content-Type": "application/json",
-                      "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
-                    },
-                    body: JSON.stringify({
-                      model: "openai/gpt-oss-20b",
-                      messages: chatMessages,
-                      max_tokens: 512,
-                      temperature: 0.7,
-                    }),
-                  });
+                  const candidateModels = ["openai/gpt-oss-20b", "qwen/qwen3.8-27b", "openai/gpt-oss-120b"];
+                  let response: Response | undefined;
+                  let data: any = null;
+                  let lastError: any = null;
 
-                  const data = await response.json();
-                  res.writeHead(response.status, { "Content-Type": "application/json" });
+                  for (const model of candidateModels) {
+                    try {
+                      response = await fetch("https://api.groq.com/openai/v1/chat/completions", {
+                        method: "POST",
+                        headers: {
+                          "Authorization": `Bearer ${apiKey}`,
+                          "Content-Type": "application/json",
+                          "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+                        },
+                        body: JSON.stringify({
+                          model,
+                          messages: chatMessages,
+                          max_tokens: 512,
+                          temperature: 0.7,
+                        }),
+                      });
+
+                      data = await response.json();
+                      if (response.ok && data?.choices?.[0]?.message?.content) {
+                        break;
+                      }
+                      lastError = data;
+                    } catch (err) {
+                      lastError = { error: (err as any)?.message || "Network request failed" };
+                    }
+                  }
+
+                  if (!response || !response.ok || !data?.choices?.[0]?.message?.content) {
+                    res.writeHead(response?.status || 500, { "Content-Type": "application/json" });
+                    res.end(JSON.stringify(lastError || { error: "Failed to process chat request" }));
+                    return;
+                  }
+
+                  res.writeHead(200, { "Content-Type": "application/json" });
                   res.end(JSON.stringify(data));
                 } catch (error) {
                   res.writeHead(500, { "Content-Type": "application/json" });
