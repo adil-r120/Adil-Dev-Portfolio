@@ -21,6 +21,7 @@ export type Certification = {
   skills?: string[];
   link?: string;
   category: string;
+  hidden?: boolean;
 };
 
 export type Hackathon = {
@@ -201,18 +202,6 @@ export const projects: Project[] = [
       link: "https://amazon-clone-146.vercel.app/",
     },
     {
-      title: "QuickCart",
-      description:
-        "Frontend UI clone of the QuickCart grocery delivery platform elegant, responsive layout crafted entirely with HTML & CSS.",
-      image: "/project-images/quickcart.webp",
-      date: "Feb 2024 – Mar 2024",
-      category: "Frontend",
-      tags: ["HTML", "CSS"],
-      // link: "https://quickcart-clone-sigma.vercel.app/quickcart.html",
-      link: "https://adil-r120.github.io/QuickCart/quickcart.html",
-      github: "https://github.com/adil-r120/QuickCart",
-    },
-    {
       title: "Tic Tac Toe Game",
       description:
         "Classic Tic Tac Toe with a clean, interactive UI two-player mode, win detection, and score tracking.",
@@ -242,6 +231,7 @@ export const certifications: Certification[] = [
       skills: ["Google Cloud", "Cloud Computing"],
       link: "",
       category: "Cloud",
+      hidden: true,
     },
     {
       title: "Software Engineering Job Simulation",
@@ -305,6 +295,7 @@ export const certifications: Certification[] = [
       skills: ["Cloud Computing"],
       link: "/certificates/aws training.pdf",
       category: "Cloud",
+      hidden: true,
     },
     {
       title: "Cloud Computing and Distributed Systems",
@@ -323,6 +314,7 @@ export const certifications: Certification[] = [
       skills: ["R Programming"],
       link: "/certificates/R-programming.pdf",
       category: "Programming",
+      hidden: true,
     },
     {
       title: "DBMS — Master Fundamental & Advanced Concepts",
@@ -332,6 +324,7 @@ export const certifications: Certification[] = [
       skills: ["Database Management System (DBMS)"],
       link: "/certificates/DBMS.webp",
       category: "Data",
+      hidden: true,
     },
     {
       title: "SQL Bootcamp",
@@ -341,6 +334,7 @@ export const certifications: Certification[] = [
       skills: ["SQL"],
       link: "/certificates/sql.pdf",
       category: "Data",
+      hidden: true,
     },
     {
       title: "Python 101 for Data Science",
@@ -350,6 +344,7 @@ export const certifications: Certification[] = [
       skills: ["Python for Data Science"],
       link: "/certificates/PYTHON2.pdf",
       category: "Data",
+      hidden: true,
     },
     {
       title: "Data Science 101",
@@ -359,6 +354,7 @@ export const certifications: Certification[] = [
       skills: ["Data Science"],
       link: "/certificates/IBM.a.pdf",
       category: "Data",
+      hidden: true,
     },
     {
       title: "Python for Data Science",
@@ -368,6 +364,7 @@ export const certifications: Certification[] = [
       skills: ["Python for Data Science"],
       link: "/certificates/Python_for_Data_Science_Badge.pdf",
       category: "Data",
+      hidden: true,
     },
     {
       title: "Symposium on Data for Public Good",
@@ -386,6 +383,7 @@ export const certifications: Certification[] = [
       skills: ["Git"],
       link: "/certificates/git.pdf",
       category: "Development",
+      hidden: true,
     },
     {
       title: "HTML",
@@ -395,6 +393,7 @@ export const certifications: Certification[] = [
       skills: ["HTML"],
       link: "/certificates/html.webp",
       category: "Development",
+      hidden: true,
     },
   ];
 

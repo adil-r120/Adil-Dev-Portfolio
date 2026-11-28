@@ -1,4 +1,3 @@
-import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Download } from "lucide-react";
 import Navigation from "@/components/Navigation";
@@ -7,21 +6,15 @@ import TiltCard from "@/components/TiltCard";
 import { ParticleBurst } from "@/components/ParticleBurst";
 import { InteractiveParticles } from "@/components/InteractiveParticles";
 
-const skillsPart1 = [
-  "React", "TypeScript", "Node.js", "Python", "Java", "SQL",
-  "MySQL", "Git & GitHub", "AWS", "Google Cloud", "Figma", "REST APIs",
-];
-
-const skillsPart2 = [
-  "AI / ML", "Data Science", "Linux", "HTML & CSS", "C++", "DBMS",
-  "UI/UX Design", "Cloud Computing", "OOP", "Tailwind CSS", "C", "XML",
+const skills = [
+  "Java", "Spring Boot", "Apache Kafka", "React.js", "TypeScript", "Python",
+  "FastAPI", "Node.js", "SQL", "MySQL", "MongoDB", "Docker", "AWS", "YOLOv8", "RAG",
 ];
 
 const roles = [
   "Full Stack Developer",
   "Software Engineer",
-  "Cloud",
-  "AI/ML",
+  "Backend & AI Builder",
 ];
 
 const Home = () => {
@@ -70,24 +63,12 @@ const Home = () => {
 
   return (
     <div className="min-h-screen overflow-hidden relative isolate">
-      {/* Background Image with Faded Edges */}
       <div
-        className="absolute inset-0 w-full h-full -z-20 opacity-10 pointer-events-none"
-        style={{
-          // backgroundImage: "url('/se-bg.webp')",
-          backgroundSize: "cover",
-          backgroundPosition: "center",
-          maskImage: "radial-gradient(circle at center, black 10%, transparent 85%)",
-          WebkitMaskImage: "radial-gradient(circle at center, black 10%, transparent 85%)"
-        }}
-      />
-
-      <div
-        className="absolute top-0 right-0 w-[500px] h-[500px] bg-orange-500/5 rounded-full blur-[100px] -z-10 transition-transform duration-300 ease-out"
+        className="absolute top-0 right-0 w-[500px] h-[500px] bg-orange-500/5 rounded-full blur-[100px] -z-10 transition-transform duration-300 ease-out pointer-events-none"
         style={{ transform: `translate3d(${mouseOffset.x * -25}px, ${mouseOffset.y * -25}px, 0)` }}
       />
       <div
-        className="absolute bottom-0 left-0 w-[300px] h-[300px] bg-royal/5 rounded-full blur-[100px] -z-10 transition-transform duration-300 ease-out"
+        className="absolute bottom-0 left-0 w-[300px] h-[300px] bg-royal/5 rounded-full blur-[100px] -z-10 transition-transform duration-300 ease-out pointer-events-none"
         style={{ transform: `translate3d(${mouseOffset.x * 25}px, ${mouseOffset.y * 25}px, 0)` }}
       />
 
@@ -124,21 +105,17 @@ const Home = () => {
               <span className="text-gradient typing-cursor">{text}</span>
             </p>
 
-            <div className="pt-4 pb-2 delay-150 animate-fade-in-up flex flex-col items-center w-max gap-1">
-              <div className="relative group">
-                {/* Blinking Background Glow */}
-                <div className="absolute -inset-0.5 bg-gradient-to-r from-orange-500 to-royal rounded-full blur opacity-60 group-hover:opacity-100 transition duration-1000 group-hover:duration-200 animate-pulse"></div>
-
-                <a
-                  href="https://vedaz-chat-pi.vercel.app/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="relative inline-flex items-center justify-center px-5 py-2 rounded-full bg-background/90 backdrop-blur-sm border border-border text-sm font-bold text-foreground transition-all duration-300 hover:scale-[1.02]"
-                >
-                  <span className="bg-clip-text text-transparent bg-gradient-to-r from-orange-500 to-cyan-400">Connect • Discuss • Build together</span>
-                </a>
-              </div>
-              <span className="text-[10px] text-muted-foreground lowercase tracking-widest animate-pulse font-semibold">↑ Click here</span>
+            <div className="pt-2 pb-1 w-max">
+              <a
+                href="https://vedaz-chat-pi.vercel.app/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center px-5 py-2 rounded-full bg-background/90 backdrop-blur-sm border border-border hover:border-orange-500/50 text-sm font-semibold text-foreground transition-all duration-300 hover:scale-[1.02]"
+              >
+                <span className="bg-clip-text text-transparent bg-gradient-to-r from-orange-500 to-cyan-400">
+                  Connect • Discuss • Build together
+                </span>
+              </a>
             </div>
 
             <div className="flex flex-col sm:flex-row gap-4 pt-4 delay-200 animate-fade-in-up">
@@ -183,9 +160,7 @@ const Home = () => {
             style={{ transform: `translate3d(${mouseOffset.x * 12}px, ${mouseOffset.y * 12}px, 0)` }}
           >
             <div className="relative group">
-              {/* Intense Royal Blue Glow Layers */}
-              <div className="absolute -inset-4 bg-royal/40 rounded-full blur-2xl animate-pulse -z-10" />
-              <div className="absolute -bottom-10 -left-10 w-64 h-64 bg-royal/20 rounded-full blur-3xl -z-10" />
+              <div className="absolute -inset-4 bg-royal/30 rounded-full blur-2xl -z-10" />
 
               <TiltCard
                 className="relative w-72 h-72 md:w-96 md:h-96 rounded-full border-4 border-royal overflow-hidden shadow-[0_0_50px_rgba(29,65,175,0.3)]"
@@ -202,29 +177,15 @@ const Home = () => {
           </div>
         </div>
 
-        <div className="mt-20 md:mt-32">
-          <p className="text-xs uppercase tracking-widest text-muted-foreground text-center mb-5 font-semibold">
-            Technologies &amp; Skills
-          </p>
+        <div className="mt-20 md:mt-28">
           <div className="overflow-hidden relative">
-            {/* Fade edges */}
             <div className="absolute left-0 top-0 bottom-0 w-20 bg-gradient-to-r from-background to-transparent z-10 pointer-events-none" />
             <div className="absolute right-0 top-0 bottom-0 w-20 bg-gradient-to-l from-background to-transparent z-10 pointer-events-none" />
-            <div className="flex gap-3 animate-marquee mb-3">
-              {[...skillsPart1, ...skillsPart1, ...skillsPart1].map((skill, index) => (
+            <div className="flex gap-3 animate-marquee">
+              {[...skills, ...skills, ...skills].map((skill, index) => (
                 <span
-                  key={`row1-${skill}-${index}`}
-                  className="whitespace-nowrap text-sm px-4 py-1.5 rounded-full border border-border text-muted-foreground bg-card hover:border-royal hover:text-royal hover:shadow-[0_0_10px_rgba(29,65,175,0.2)] transition-all cursor-default font-medium"
-                >
-                  {skill}
-                </span>
-              ))}
-            </div>
-            <div className="flex gap-3 animate-marquee-reverse">
-              {[...skillsPart2, ...skillsPart2, ...skillsPart2].map((skill, index) => (
-                <span
-                  key={`row2-${skill}-${index}`}
-                  className="whitespace-nowrap text-sm px-4 py-1.5 rounded-full border border-border text-muted-foreground bg-card hover:border-orange-500 hover:text-orange-500 hover:shadow-[0_0_10px_rgba(249,115,22,0.2)] transition-all cursor-default font-medium"
+                  key={`skill-${skill}-${index}`}
+                  className="whitespace-nowrap text-sm px-4 py-1.5 rounded-full border border-border text-muted-foreground bg-card hover:border-royal hover:text-royal transition-all cursor-default font-medium"
                 >
                   {skill}
                 </span>

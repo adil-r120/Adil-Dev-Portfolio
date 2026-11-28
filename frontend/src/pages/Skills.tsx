@@ -1,20 +1,31 @@
+import { useState } from "react";
 import Navigation from "@/components/Navigation";
 import { Badge } from "@/components/ui/badge";
-import { Code2, Database, Cloud, Globe, BookOpen, Languages, Monitor, Code, FileText, Terminal, Server, ExternalLink, Award, Layers } from "lucide-react";
-
+import {
+  Code2,
+  Database,
+  Cloud,
+  Server,
+  Brain,
+  Cpu,
+  BookOpen,
+  Monitor,
+  Code,
+  FileText,
+  ExternalLink,
+  Layers,
+} from "lucide-react";
+import { motion, useReducedMotion } from "framer-motion";
 import TagCloud3D from "@/components/TagCloud3D";
+import ScrollReveal3D from "@/components/ScrollReveal3D";
 
-// Define the type for skills with proficiency
-type Skill = {
-  name: string;
-  proficiency: number; // 0-100 percentage
-};
-
-// Define the type for skill categories
 type SkillCategory = {
+  id: string;
   title: string;
-  icon: string;
-  skills: Skill[];
+  subtitle: string;
+  icon: React.ComponentType<{ className?: string }>;
+  accent: string;
+  skills: string[];
 };
 
 type Course = {
@@ -24,88 +35,63 @@ type Course = {
   link: string;
 };
 
-// Progress bar component
-const ProgressBar = ({ proficiency }: { proficiency: number }) => (
-  <div className="w-40 bg-gray-200 rounded-full h-2 ml-2 flex-shrink-0">
-    <div
-      className="bg-orange-500 h-2 rounded-full"
-      style={{ width: `${proficiency}%` }}
-    ></div>
-  </div>
-);
-
 const skillCategories: SkillCategory[] = [
   {
-    title: "Development",
-    icon: "🌐",
-    skills: [
-      { name: "HTML ", proficiency: 92 },
-      { name: "CSS", proficiency: 92 },
-      { name: "React", proficiency: 80 },
-      { name: "Tailwind CSS", proficiency: 80 },
-      { name: "Node.js", proficiency: 75 },
-      { name: "TypeScript", proficiency: 82 },
-      { name: "REST APIs", proficiency: 80 }
-    ]
+    id: "languages",
+    title: "Languages",
+    subtitle: "Languages I write code in",
+    icon: Code2,
+    accent: "text-orange-500 bg-orange-500/10 border-orange-500/20",
+    skills: ["Java", "Python", "JavaScript", "TypeScript", "SQL", "C++"],
   },
   {
-    title: "Programming",
-    icon: "💻",
+    id: "frameworks",
+    title: "Frameworks & Backend",
+    subtitle: "Tools for web apps & APIs",
+    icon: Server,
+    accent: "text-blue-500 bg-blue-500/10 border-blue-500/20",
     skills: [
-      { name: "Java", proficiency: 70 },
-      { name: "Python", proficiency: 70 },
-      { name: "JavaScript", proficiency: 60 },
-      { name: "C", proficiency: 70 },
-    ]
+      "Spring Boot",
+      "React.js",
+      "Node.js",
+      "FastAPI",
+      "Tailwind CSS",
+      "REST APIs",
+      "WebSockets",
+    ],
   },
   {
-    title: "Data Analytics",
-    icon: "📈",
-    skills: [
-      { name: "Tableau", proficiency: 85 },
-      { name: "Power BI", proficiency: 75 },
-      { name: "Excel", proficiency: 90 },
-    ]
+    id: "ai-ml",
+    title: "AI / ML & Computer Vision",
+    subtitle: "Machine learning & vision tools",
+    icon: Brain,
+    accent: "text-cyan-400 bg-cyan-500/10 border-cyan-500/20",
+    skills: ["YOLOv8", "OpenCV", "OpenVINO", "NLP", "LLMs", "RAG", "Scikit-Learn"],
   },
   {
+    id: "databases",
     title: "Databases",
-    icon: "🗄️",
-    skills: [
-      { name: "MySQL", proficiency: 80 },
-      { name: "NoSQL", proficiency: 70 },
-      { name: "MongoDB", proficiency: 75 }
-    ]
+    subtitle: "Databases I work with",
+    icon: Database,
+    accent: "text-emerald-400 bg-emerald-500/10 border-emerald-500/20",
+    skills: ["MySQL", "MongoDB", "Firebase", "SQLite", "H2"],
   },
   {
-    title: "Cloud",
-    icon: "☁️",
-    skills: [
-      { name: "AWS", proficiency: 40 },
-      { name: "Google Cloud", proficiency: 65 }
-    ]
+    id: "cloud-tools",
+    title: "Cloud & DevOps Tools",
+    subtitle: "Deployment, messaging & version control",
+    icon: Cloud,
+    accent: "text-purple-400 bg-purple-500/10 border-purple-500/20",
+    skills: ["AWS", "Docker", "Apache Kafka", "Git", "GitHub", "Vercel"],
   },
   {
-    title: "Tools",
-    icon: "🛠️",
-    skills: [
-      { name: "Git", proficiency: 80 },
-      { name: "GitHub", proficiency: 80 },
-      { name: "VS Code", proficiency: 90 },
-      { name: "Code-Editor", proficiency: 90 }
-    ]
+    id: "core-cs",
+    title: "Core CS Fundamentals",
+    subtitle: "Core computer science subjects",
+    icon: Cpu,
+    accent: "text-amber-400 bg-amber-500/10 border-amber-500/20",
+    skills: ["DSA", "OOP", "DBMS", "Computer Networks", "Operating Systems"],
   },
-  {
-    title: "Other",
-    icon: "🌟",
-    skills: [
-      { name: "Data Analytics", proficiency: 75 },
-      { name: "Vibe Coding", proficiency: 100 },
-      { name: "Problem Solving", proficiency: 85 },
-      { name: "API Integration", proficiency: 80 },
-      { name: "Responsive Design", proficiency: 90 },
-      { name: "Database Management", proficiency: 80 }
-    ]
-  }
 ];
 
 const courses: Course[] = [
@@ -123,93 +109,164 @@ const courses: Course[] = [
   },
 ];
 
-const Skills = () => {
+const codingProfiles = [
+  {
+    name: "CodeChef",
+    handle: "@adil_r120",
+    note: "DSA & Competitive Coding",
+    href: "https://www.codechef.com/users/adil_r120",
+    icon: Code,
+  },
+  {
+    name: "LeetCode",
+    handle: "@adil_r120",
+    note: "DSA & Problem Solving",
+    href: "https://leetcode.com/u/adil_r120/",
+    icon: FileText,
+  },
+];
 
-  // Extract all unique skills to display in the 3D Globe
+const Skills = () => {
+  const [activeCategory, setActiveCategory] = useState<string>("all");
+  const shouldReduceMotion = useReducedMotion();
+
   const allSkillNames = Array.from(
-    new Set(skillCategories.flatMap((category) => category.skills.map((s) => s.name.trim())))
+    new Set(skillCategories.flatMap((category) => category.skills))
   );
 
+  const visibleCategories =
+    activeCategory === "all"
+      ? skillCategories
+      : skillCategories.filter((c) => c.id === activeCategory);
+
   return (
-    <div className="min-h-screen bg-background relative selection:bg-orange-500/30 selection:text-orange-500">
+    <div className="min-h-screen bg-background relative isolate overflow-x-hidden">
       <Navigation />
 
-      {/* Background blobs to match Home page atmosphere */}
-      <div className="fixed top-0 right-0 w-[500px] h-[500px] bg-royal/5 rounded-full blur-[100px] -z-10 pointer-events-none" />
-      <div className="fixed bottom-0 left-0 w-[300px] h-[300px] bg-royal/5 rounded-full blur-[100px] -z-10 pointer-events-none" />
+      {/* Subtle Ambient Glows */}
+      <div className="fixed top-0 right-0 w-[500px] h-[500px] bg-royal/10 rounded-full blur-[120px] -z-10 pointer-events-none" />
+      <div className="fixed bottom-0 left-0 w-[350px] h-[350px] bg-orange-500/5 rounded-full blur-[120px] -z-10 pointer-events-none" />
 
-
-      <main className="container mx-auto px-4 pt-24 md:pt-32 pb-20">
-        <header className="text-center mb-10 md:mb-14 max-w-3xl mx-auto">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-orange-500/10 text-orange-500 text-sm font-medium mb-5 border border-orange-500/20">
+      <main className="container mx-auto px-4 pt-28 md:pt-36 pb-20 max-w-6xl">
+        {/* Header */}
+        <motion.header
+          initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, ease: "easeOut" }}
+          className="text-center mb-10 md:mb-14 max-w-3xl mx-auto"
+        >
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-orange-500/10 text-orange-500 text-xs sm:text-sm font-semibold mb-4 border border-orange-500/20">
             <Layers className="w-3.5 h-3.5" />
-            My Toolkit
+            <span>Technical Toolkit</span>
           </div>
-          <h1 className="text-3xl md:text-5xl font-bold mb-4 md:mb-6">Technical Skills & Expertise</h1>
-          <p className="text-base md:text-xl text-muted-foreground">
-            A specialized overview of the languages, frameworks, and tools I use to build robust digital solutions.
-            {/* {t('skillsOverview')} */}
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight mb-4">
+            Technical Skills &amp; <span className="text-orange-500">Expertise</span>
+          </h1>
+          <p className="text-base md:text-lg text-muted-foreground leading-relaxed">
+            The languages, frameworks, and tools I use every day to build software.
           </p>
-          <div className="w-16 md:w-24 h-1 bg-orange-500 mx-auto rounded-full mt-6" />
-        </header>
+        </motion.header>
 
-        {/* ───── 3D Interactive Skill Globe ───── */}
-        <section className="flex flex-col items-center justify-center mb-16 md:mb-24 overflow-visible">
-          <div className="text-center max-w-xl mx-auto mb-8 animate-fade-in-up">
-            <h2 className="text-xl md:text-2xl font-bold mb-2">Interactive Skill Sphere</h2>
+        {/* 3D Interactive Skill Sphere */}
+        <section className="flex flex-col items-center justify-center mb-14 md:mb-20 overflow-visible">
+          <div className="text-center max-w-xl mx-auto mb-6">
+            <h2 className="text-lg md:text-xl font-bold mb-1">Interactive Skill Sphere</h2>
             <p className="text-xs md:text-sm text-muted-foreground">
-              Hover over or drag across the globe to rotate and interact with my core tech stack.
+              Hover or drag across the globe to explore my core tech stack.
             </p>
           </div>
-          <div className="relative z-10 w-full flex justify-center items-center py-6 min-h-[320px] animate-fade-in-up" style={{ animationDelay: "150ms" }}>
+          <div className="relative z-10 w-full flex justify-center items-center py-4 min-h-[300px]">
             <TagCloud3D tags={allSkillNames} />
           </div>
         </section>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-8 max-w-6xl mx-auto">
-          {skillCategories.map((category, index) => (
-            <div
-              key={category.title}
-              className="bg-card p-4 md:p-8 rounded-lg border border-royal/10 hover:border-royal transition-all card-glow animate-fade-in-up group"
-              style={{ animationDelay: `${index * 100}ms` }}
+        {/* Category Filter Tabs */}
+        <div
+          role="tablist"
+          aria-label="Filter skill categories"
+          className="flex flex-wrap justify-center gap-2 mb-8 md:mb-10"
+        >
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeCategory === "all"}
+            onClick={() => setActiveCategory("all")}
+            className={`px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-all border ${
+              activeCategory === "all"
+                ? "bg-royal text-white border-royal shadow-sm shadow-royal/30"
+                : "bg-card/80 text-muted-foreground border-border/60 hover:text-foreground hover:border-royal/40"
+            }`}
+          >
+            All ({allSkillNames.length})
+          </button>
+          {skillCategories.map((cat) => (
+            <button
+              key={cat.id}
+              type="button"
+              role="tab"
+              aria-selected={activeCategory === cat.id}
+              onClick={() => setActiveCategory(cat.id)}
+              className={`px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-all border ${
+                activeCategory === cat.id
+                  ? "bg-royal text-white border-royal shadow-sm shadow-royal/30"
+                  : "bg-card/80 text-muted-foreground border-border/60 hover:text-foreground hover:border-royal/40"
+              }`}
             >
-              <div className="flex items-center gap-4 mb-4 md:mb-6">
-                <div className="w-10 h-10 md:w-12 md:h-12 flex items-center justify-center rounded-xl bg-orange-500/10 border border-orange-500/20 transition-transform group-hover:scale-110">
-                  {index === 0 && <Globe className="w-5 h-5 md:w-6 md:h-6 text-orange-500" />}
-                  {index === 1 && <Code2 className="w-5 h-5 md:w-6 md:h-6 text-orange-500" />}
-                  {index === 2 && <Database className="w-5 h-5 md:w-6 md:h-6 text-orange-500" />}
-                  {index === 3 && <Cloud className="w-5 h-5 md:w-6 md:h-6 text-orange-500" />}
-                  {index === 4 && <Terminal className="w-5 h-5 md:w-6 md:h-6 text-orange-500" />}
-                  {index === 5 && <Award className="w-5 h-5 md:w-6 md:h-6 text-orange-500" />}
-                  {!([0, 1, 2, 3, 4, 5].includes(index)) && <Code2 className="w-5 h-5 md:w-6 md:h-6 text-orange-500" />}
-                </div>
-                <h2 className="text-lg md:text-2xl font-bold">{category.title}</h2>
-              </div>
-
-              <div className="flex flex-wrap gap-2 md:gap-3">
-                {category.skills.map((skill) => (
-                  <Badge
-                    key={skill.name}
-                    variant="secondary"
-                    className="text-xs md:text-sm py-1 px-3 bg-secondary hover:bg-orange-500 hover:text-white transition-all cursor-default border border-transparent hover:border-orange-600"
-                  >
-                    {skill.name}
-                  </Badge>
-                ))}
-              </div>
-            </div>
+              {cat.title}
+            </button>
           ))}
         </div>
 
+        {/* Skill Category Cards */}
+        <div
+          className={`grid gap-5 md:gap-6 ${
+            visibleCategories.length === 1
+              ? "grid-cols-1 max-w-2xl mx-auto"
+              : "grid-cols-1 md:grid-cols-2"
+          }`}
+        >
+          {visibleCategories.map((category) => {
+            const Icon = category.icon;
+            return (
+              <ScrollReveal3D key={category.id}>
+                <div className="h-full bg-card/80 backdrop-blur-sm p-6 rounded-2xl border border-border/60 hover:border-royal/50 transition-all duration-300 hover:shadow-lg hover:shadow-royal/5 group">
+                  <div className="flex items-start gap-4 mb-5">
+                    <div
+                      className={`w-11 h-11 flex items-center justify-center rounded-xl border shrink-0 transition-transform duration-300 group-hover:scale-105 ${category.accent}`}
+                    >
+                      <Icon className="w-5 h-5" />
+                    </div>
+                    <div>
+                      <h3 className="text-lg md:text-xl font-bold text-foreground">{category.title}</h3>
+                      <p className="text-xs text-muted-foreground">{category.subtitle}</p>
+                    </div>
+                  </div>
+
+                  <div className="flex flex-wrap gap-2">
+                    {category.skills.map((skill) => (
+                      <Badge
+                        key={skill}
+                        variant="secondary"
+                        className="text-xs sm:text-sm py-1.5 px-3 rounded-lg bg-muted/70 text-foreground/90 border border-border/50 hover:bg-orange-500 hover:text-white hover:border-orange-500 transition-colors cursor-default font-medium"
+                      >
+                        {skill}
+                      </Badge>
+                    ))}
+                  </div>
+                </div>
+              </ScrollReveal3D>
+            );
+          })}
+        </div>
 
         {/* Courses Section */}
-        <div className="max-w-5xl mx-auto mt-16 md:mt-24">
-          <div className="flex flex-col items-center text-center mb-8 md:mb-12">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-500/10 text-orange-500 text-xs font-semibold mb-3">
-              <BookOpen className="w-3 h-3" />
-              Learning Path
+        <section className="max-w-4xl mx-auto mt-16 md:mt-24">
+          <div className="flex flex-col items-center text-center mb-8">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-500/10 text-orange-500 text-xs font-semibold mb-3 border border-orange-500/20">
+              <BookOpen className="w-3.5 h-3.5" />
+              <span>Learning Path</span>
             </div>
-            <h2 className="text-2xl md:text-4xl font-bold">Courses & Certifications</h2>
+            <h2 className="text-2xl md:text-3xl font-bold">Courses &amp; Training</h2>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6">
@@ -219,66 +276,67 @@ const Skills = () => {
                 href={course.link}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="bg-card p-3 md:p-4 rounded-lg border border-royal/10 hover:border-royal transition-all block card-glow group"
+                className="bg-card/80 backdrop-blur-sm p-5 rounded-2xl border border-border/60 hover:border-royal/50 transition-all block group shadow-sm"
               >
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-lg bg-orange-500/10 border border-orange-500/20 flex items-center justify-center flex-shrink-0 transition-transform group-hover:scale-110">
+                <div className="flex items-center gap-3.5">
+                  <div className="w-10 h-10 rounded-xl bg-orange-500/10 border border-orange-500/20 flex items-center justify-center shrink-0 transition-transform group-hover:scale-105">
                     {course.icon}
                   </div>
-                  <div className="flex-1">
+                  <div className="flex-1 min-w-0">
                     <div className="flex items-center justify-between gap-2">
-                      <h3 className="text-base md:text-lg font-bold group-hover:text-royal transition-colors">{course.title}</h3>
-                      <ExternalLink className="w-4 h-4 text-muted-foreground/30 group-hover:text-orange-500 transition-colors flex-shrink-0" />
+                      <h3 className="text-base font-bold group-hover:text-royal dark:group-hover:text-blue-400 transition-colors truncate">
+                        {course.title}
+                      </h3>
+                      <ExternalLink className="w-4 h-4 text-muted-foreground/50 group-hover:text-orange-500 transition-colors shrink-0" />
                     </div>
-                    <p className="text-xs md:text-sm text-muted-foreground">{course.institution}</p>
+                    <p className="text-xs sm:text-sm text-muted-foreground">{course.institution}</p>
                   </div>
                 </div>
               </a>
             ))}
           </div>
-        </div>
+        </section>
 
-        {/* My Coding Platforms Section */}
-        <div className="max-w-5xl mx-auto mt-16 md:mt-24">
-          <div className="flex flex-col items-center text-center mb-8 md:mb-12">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-500/10 text-orange-500 text-xs font-semibold mb-3">
-              <Monitor className="w-3 h-3" />
-              Performance
+        {/* Coding Profiles Section */}
+        <section className="max-w-3xl mx-auto mt-16 md:mt-20">
+          <div className="flex flex-col items-center text-center mb-8">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-royal/10 text-royal dark:text-blue-400 text-xs font-semibold mb-3 border border-royal/20">
+              <Monitor className="w-3.5 h-3.5" />
+              <span>Problem Solving</span>
             </div>
-            <h2 className="text-2xl md:text-4xl font-bold">Coding Profiles</h2>
+            <h2 className="text-2xl md:text-3xl font-bold">Coding Profiles</h2>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 md:gap-6">
-            {/* CodeChef */}
-            <a
-              href="https://www.codechef.com/users/adil_r120"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="bg-card p-3 md:p-4 rounded-lg border border-royal/10 hover:border-royal transition-all group text-center block card-glow"
-            >
-              <div className="w-8 h-8 md:w-10 md:h-10 mx-auto mb-2 flex items-center justify-center rounded-lg bg-orange-500/10 border border-orange-500/20 transition-transform group-hover:scale-110">
-                <Code className="w-5 h-5 md:w-6 md:h-6 text-orange-500" />
-              </div>
-              <p className="text-blue-900 dark:text-blue-100 mb-1 text-[0.7rem] md:text-sm font-bold group-hover:text-royal transition-colors">CodeChef</p>
-              <Badge variant="secondary" className="text-[9px] px-1.5 h-3.5 border-none bg-secondary/50"> </Badge>
-            </a>
-
-            {/* LeetCode */}
-            <a
-              href="https://leetcode.com/u/adil_r120/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="bg-card p-3 md:p-4 rounded-lg border border-royal/10 hover:border-royal transition-all group text-center block card-glow"
-            >
-              <div className="w-8 h-8 md:w-10 md:h-10 mx-auto mb-2 flex items-center justify-center rounded-lg bg-orange-500/10 border border-orange-500/20 transition-transform group-hover:scale-110">
-                <FileText className="w-5 h-5 md:w-6 md:h-6 text-orange-500" />
-              </div>
-              <p className="text-blue-900 dark:text-blue-100 mb-1 text-[0.7rem] md:text-sm font-bold group-hover:text-royal transition-colors">LeetCode</p>
-              <Badge variant="secondary" className="text-[9px] px-1.5 h-3.5 border-none bg-secondary/50"></Badge>
-            </a>
-
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6">
+            {codingProfiles.map((profile) => {
+              const Icon = profile.icon;
+              return (
+                <a
+                  key={profile.name}
+                  href={profile.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="bg-card/80 backdrop-blur-sm p-5 rounded-2xl border border-border/60 hover:border-royal/50 transition-all group flex items-center gap-4 shadow-sm"
+                >
+                  <div className="w-11 h-11 flex items-center justify-center rounded-xl bg-orange-500/10 border border-orange-500/20 shrink-0 transition-transform group-hover:scale-105">
+                    <Icon className="w-5 h-5 text-orange-500" />
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <div className="flex items-center justify-between gap-2">
+                      <p className="text-base font-bold text-foreground group-hover:text-royal dark:group-hover:text-blue-400 transition-colors">
+                        {profile.name}
+                      </p>
+                      <ExternalLink className="w-4 h-4 text-muted-foreground/50 group-hover:text-orange-500 transition-colors shrink-0" />
+                    </div>
+                    <p className="text-xs text-muted-foreground">
+                      {profile.handle} • {profile.note}
+                    </p>
+                  </div>
+                </a>
+              );
+            })}
           </div>
-        </div>
+        </section>
       </main>
     </div>
   );
