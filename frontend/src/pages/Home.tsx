@@ -161,17 +161,17 @@ const Home = () => {
             style={{ transform: `translate3d(${mouseOffset.x * 12}px, ${mouseOffset.y * 12}px, 0)` }}
           >
             <div className="relative group">
-              <div className="absolute -inset-4 bg-royal/30 rounded-full blur-2xl -z-10" />
+              <div className="absolute -inset-4 bg-royal/30 rounded-3xl blur-2xl -z-10" />
 
               <TiltCard
-                className="relative w-72 h-72 md:w-96 md:h-96 rounded-full border-4 border-royal overflow-hidden shadow-[0_0_50px_rgba(29,65,175,0.3)]"
+                className="relative w-72 md:w-80 lg:w-96 rounded-3xl border-4 border-royal overflow-hidden shadow-[0_0_50px_rgba(29,65,175,0.3)]"
                 maxTilt={15}
                 glareOpacity={0.15}
               >
                 <img
                   src="/profile-home.jpg"
                   alt="Profile Photo of MD Adil Raza"
-                  className="w-full h-full object-cover object-top"
+                  className="w-full h-auto block object-contain"
                 />
               </TiltCard>
             </div>
