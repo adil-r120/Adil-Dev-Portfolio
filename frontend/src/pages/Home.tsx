@@ -99,7 +99,7 @@ const Home = () => {
             <h2
               className="text-2xl md:text-4xl font-bold h-12 md:h-14 flex items-center select-none"
             >
-              Aspiring Software Engineer
+              Software Engineer
             </h2>
 
             <p className="text-xl md:text-2xl text-muted-foreground max-w-lg leading-relaxed delay-100 animate-fade-in-up font-medium h-8">

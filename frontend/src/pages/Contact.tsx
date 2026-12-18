@@ -151,9 +151,9 @@ const Contact = () => {
               </div>
 
               <p className="text-sm text-muted-foreground leading-relaxed">
-                Final-year Computer Science Engineering student experienced in building event-driven financial systems,
-                AI-powered monitoring platforms, and full-stack web apps with Java, Spring Boot, Apache Kafka, Python,
-                FastAPI, React.js, and TypeScript.
+                Final-year Computer Science Engineering student with hands-on experience in full stack development, data
+                analytics, and AI-powered applications — building event-driven financial systems, ML-based fraud
+                monitoring platforms, and interactive dashboards with Java, Python, Kafka, SQL, and React.
               </p>
 
               <div className="flex items-center gap-1.5 text-xs text-muted-foreground pt-1">

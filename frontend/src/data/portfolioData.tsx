@@ -57,13 +57,24 @@ export const papers: Paper[] = [
 
 export const projects: Project[] = [
     {
+      title: "Finoryx | Financial Intelligence & Fraud Analytics",
+      description:
+        "Event-driven financial platform with atomic transaction settlement, duplicate prevention, JWT authentication, and RBAC. Processed 6.36M synthetic PaySim transactions using Python and Pandas, optimizing a Random Forest model to reduce false positives by 81.8% and improve precision from 20.8% to 52%, alongside Customer 360 dashboards, automated PDF/CSV reporting, and a Gemini-based financial assistant.",
+      image: "/project-images/midascore.webp",
+      date: "Aug 2026 – Dec 2026",
+      category: "Full Stack",
+      tags: ["Java", "Spring Boot", "Apache Kafka", "Python", "FastAPI", "React", "TypeScript", "SQL", "Scikit-learn"],
+      link: "https://github.com/adil-r120",
+      github: "https://github.com/adil-r120",
+    },
+    {
       title: "Smart Infra: AI Infrastructure & Monitoring System",
       description:
-        "A Final year project - A full-stack AI infra-monitoring platform providing real-time traffic analytics. Built with a FastAPI backend and React/TypeScript dashboard. Features a custom-trained YOLOv8 model (66.5% mAP@50) optimized with Intel OpenVINO, and real-time anomaly detection and live video streaming via WebSockets.",
+        "AI-powered infrastructure monitoring platform automating road hazard detection, citizen report validation, and municipal incident management. Features a real-time YOLOv8 + OpenVINO computer vision pipeline (66.50% mAP@50, 65.92% precision, sub-25ms CPU inference), asynchronous FastAPI backend, MySQL, WebSockets, and a RAG-powered Copilot (sub-5ms vector retrieval) for SLA-based dispatching.",
       image: "/project-images/smart-infra.jpg",
       date: "Mar 2026 – Present",
       category: "AI/ML",
-      tags: ["React.js", "TypeScript", "FastAPI", "Python", "YOLOv8", "OpenVINO", "SQLAlchemy", "WebSockets"],
+      tags: ["React.js", "TypeScript", "Python", "FastAPI", "YOLOv8", "OpenVINO", "RAG", "MySQL", "WebSockets"],
       link: "https://github.com/adil-r120/AI-Smart-Infra",
     },
     {
@@ -88,13 +99,13 @@ export const projects: Project[] = [
       link: "https://asglobalindia.vercel.app/",
     },
     {
-      title: "CyberShield X",
+      title: "CyberShield X – Phishing Detection & Threat Intelligence",
       description:
-        "AI-powered cybersecurity platform to detect phishing URLs and malicious SMS messages with 96%+ accuracy. Built with FastAPI, React, Random Forest classifier, and an interactive dashboard for real-time risk assessment and threat intelligence.",
+        "AI-powered cybersecurity platform to detect phishing URLs and malicious SMS messages in real time. Features a Random Forest ML detection engine achieving 96%+ accuracy across 50,000+ samples, JWT-secured FastAPI REST APIs (<200ms response), SQLAlchemy/SQLite persistence, and an interactive dashboard with threat visualization, risk analytics, and automated security reports.",
       image: "/project-images/cybershield.webp",
       date: "Feb 2026 – Apr 2026",
       category: "Cyber Security",
-      tags: ["Security", "React", "FastAPI", "Python", "Scikit-Learn", "SQLite"],
+      tags: ["React.js", "TypeScript", "FastAPI", "Python", "Scikit-learn", "Random Forest", "SQLAlchemy", "SQLite", "Pandas"],
       link: "https://github.com/adil-r120/CyberShield-X",
       github: "https://github.com/adil-r120/CyberShield-X",
     },

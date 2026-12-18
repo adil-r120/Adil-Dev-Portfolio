@@ -108,9 +108,9 @@ const About = () => {
           </h1>
           <p className="text-base md:text-lg text-muted-foreground leading-relaxed">
             I'm <span className="text-foreground font-semibold">MD Adil Raza</span>, a final-year Computer Science
-            Engineering student at New Horizon College of Engineering, Bangalore. I specialize in backend engineering,
-            full-stack web development, and applied AI — having built event-driven financial systems, real-time
-            infrastructure monitoring platforms, and phishing detection solutions.
+            Engineering student at New Horizon College of Engineering, Bangalore. I have hands-on experience in full stack
+            development, data analytics, and AI-powered applications — having built event-driven financial systems,
+            machine learning-based fraud monitoring platforms, and interactive analytics dashboards.
           </p>
         </motion.header>
 
