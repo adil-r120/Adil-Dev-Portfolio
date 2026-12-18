@@ -171,7 +171,7 @@ const Home = () => {
                 <img
                   src="/profile-home.jpg"
                   alt="Profile Photo of MD Adil Raza"
-                  className="w-full h-full object-cover object-top scale-[1.18] -translate-x-[6%] translate-y-[4%]"
+                  className="w-full h-full object-cover object-center"
                 />
               </TiltCard>
             </div>
