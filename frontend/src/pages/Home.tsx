@@ -169,9 +169,9 @@ const Home = () => {
                 glareOpacity={0.15}
               >
                 <img
-                  src="/profile1.png"
+                  src="/profile-home.jpg"
                   alt="Profile Photo of MD Adil Raza"
-                  className="w-full h-full object-cover object-center"
+                  className="w-full h-full object-cover object-top"
                 />
               </TiltCard>
             </div>
