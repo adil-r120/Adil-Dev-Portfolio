@@ -78,17 +78,6 @@ export const projects: Project[] = [
       link: "https://github.com/adil-r120/AI-Smart-Infra",
     },
     {
-      title: "MidasCore – Real-Time Financial Transaction Processing System",
-      description:
-        "High-throughput, event-driven financial transaction processing engine built with Java 17, Spring Boot, and Apache Kafka. Features @Transactional atomic ledger settlement, @Version optimistic locking, resilient microservice integration with timeout fallbacks, and 5 core financial workflows.",
-      image: "/project-images/midascore.webp",
-      date: "Aug 2025 – Oct 2025",
-      category: "Full Stack",
-      tags: ["Java", "Spring Boot", "Apache Kafka", "Spring Data JPA", "H2", "Docker", "REST API"],
-      link: "https://github.com/adil-r120/MidasCore",
-      github: "https://github.com/adil-r120/MidasCore",
-    },
-    {
       title: "AS Global Institute of Safety & Management, Website",
       description:
         "Built a production ready EdTech institutional website by architecting a React 19, Node.js monorepo with full TypeScript coverage. Implemented a centralized motion design system using Framer Motion.",
